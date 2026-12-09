@@ -45,25 +45,41 @@ canvas{position:fixed;inset:0;pointer-events:none}
 <canvas id="fx"></canvas>
 <div id="fireworks-screen" style="display:none;position:fixed;inset:0;z-index:20;background:rgba(10,5,28,.94);align-items:center;justify-content:center;flex-direction:column;overflow:hidden;padding:24px">
 <canvas id="fireworks-canvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
-<div style="position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-58%);width:min(88vw,390px);pointer-events:none;filter:drop-shadow(0 12px 28px #ff77aa66)">
-<svg viewBox="0 0 360 300" width="100%" role="img" aria-label="জন্মদিনের কেক">
+<div style="position:absolute;z-index:2;left:50%;top:43%;transform:translate(-50%,-50%);width:min(94vw,440px);pointer-events:none;filter:drop-shadow(0 14px 28px #ff77aa55)">
+<svg viewBox="0 0 420 350" width="100%" role="img" aria-label="গোলাপি ক্রিম, স্ট্রবেরি ও জ্বলন্ত মোমবাতি দেওয়া জন্মদিনের কেক">
 <defs>
-<linearGradient id="cakeSide" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ffb7cf"/><stop offset=".55" stop-color="#f078a6"/><stop offset="1" stop-color="#c94c83"/></linearGradient>
-<linearGradient id="cream" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fffdf8"/><stop offset="1" stop-color="#ffd9e7"/></linearGradient>
-<linearGradient id="plate" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff" /><stop offset="1" stop-color="#b8d9ff"/></linearGradient>
+ <linearGradient id="cakeBase" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0f5"/><stop offset=".48" stop-color="#ff9fc4"/><stop offset="1" stop-color="#d94f91"/></linearGradient>
+ <linearGradient id="cakeCream" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ffd9e8"/></linearGradient>
+ <linearGradient id="cakeGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff1a8"/><stop offset="1" stop-color="#d99a35"/></linearGradient>
+ <radialGradient id="berry"><stop stop-color="#ff9baf"/><stop offset="1" stop-color="#c9184a"/></radialGradient>
+ <filter id="cakeShadow"><feGaussianBlur stdDeviation="5"/></filter>
 </defs>
-<ellipse cx="180" cy="263" rx="151" ry="20" fill="#160b28" opacity=".35"/>
-<path d="M32 222 Q180 258 328 222 L310 250 Q180 281 50 250Z" fill="url(#plate)" stroke="#fff" stroke-width="4"/>
-<path d="M67 143 Q180 165 293 143 L283 224 Q180 250 77 224Z" fill="url(#cakeSide)" stroke="#ffe8f1" stroke-width="3"/>
-<ellipse cx="180" cy="143" rx="113" ry="29" fill="url(#cream)" stroke="#fff" stroke-width="3"/>
-<path d="M68 145 Q90 157 108 145 Q126 134 144 149 Q162 165 180 146 Q198 129 216 147 Q236 164 253 146 Q273 132 292 145" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
-<path d="M88 182 Q104 192 120 182 M155 196 Q172 206 189 196 M225 181 Q242 192 258 181" fill="none" stroke="#ffd9e7" stroke-width="7" stroke-linecap="round"/>
-<path d="M125 119 L125 75 M180 116 L180 65 M235 119 L235 75" stroke="#fff4cc" stroke-width="9" stroke-linecap="round"/>
-<path d="M125 66 Q111 52 125 37 Q139 52 125 66 M180 56 Q166 42 180 27 Q194 42 180 56 M235 66 Q221 52 235 37 Q249 52 235 66" fill="#ffd166" stroke="#ff9d42" stroke-width="2"/>
-<g fill="#fff"><circle cx="100" cy="145" r="4"/><circle cx="145" cy="137" r="4"/><circle cx="202" cy="139" r="4"/><circle cx="260" cy="145" r="4"/></g>
+<ellipse cx="210" cy="306" rx="155" ry="18" fill="#000" opacity=".32" filter="url(#cakeShadow)"/>
+<!-- porcelain cake stand -->
+<path d="M72 275 Q210 300 348 275 L329 300 Q210 326 91 300Z" fill="#f7fbff" stroke="#d9e8ff" stroke-width="4"/>
+<path d="M185 300 L235 300 L250 324 L170 324Z" fill="url(#cakeGold)"/>
+<ellipse cx="210" cy="324" rx="75" ry="10" fill="#fff" stroke="#e4eaff" stroke-width="3"/>
+<!-- bottom cake tier -->
+<path d="M85 191 Q210 216 335 191 L324 270 Q210 299 96 270Z" fill="url(#cakeBase)" stroke="#fff0f6" stroke-width="3"/>
+<ellipse cx="210" cy="191" rx="125" ry="31" fill="url(#cakeCream)" stroke="#fff" stroke-width="3"/>
+<path d="M86 196 Q108 219 130 199 Q151 180 174 204 Q194 225 216 199 Q239 178 259 204 Q282 222 305 197 Q321 187 334 197" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/>
+<path d="M103 235 Q120 248 137 235 M170 253 Q188 266 205 252 M245 236 Q262 249 279 236" fill="none" stroke="#ffd8e8" stroke-width="8" stroke-linecap="round"/>
+<!-- top tier -->
+<path d="M119 124 Q210 142 301 124 L294 192 Q210 213 126 192Z" fill="#f58ab5" stroke="#fff0f6" stroke-width="3"/>
+<ellipse cx="210" cy="124" rx="91" ry="24" fill="url(#cakeCream)" stroke="#fff" stroke-width="3"/>
+<path d="M120 127 Q137 146 153 128 Q170 111 187 132 Q205 151 222 129 Q239 110 257 132 Q277 148 300 126" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+<!-- piped cream rosettes -->
+<g fill="#fff5fa" stroke="#ffc0d8" stroke-width="2"><circle cx="105" cy="205" r="12"/><circle cx="160" cy="216" r="12"/><circle cx="210" cy="221" r="12"/><circle cx="260" cy="216" r="12"/><circle cx="315" cy="205" r="12"/></g>
+<!-- strawberries -->
+<g><path d="M150 112 C130 90 145 72 162 82 C179 68 194 89 174 111 Q163 124 150 112Z" fill="url(#berry)"/><path d="M147 84l-8-8 14 2 7-9 5 10 13-2-8 11" fill="#69b86b"/><path d="M238 112 C218 90 233 72 250 82 C267 68 282 89 262 111 Q251 124 238 112Z" fill="url(#berry)"/><path d="M235 84l-8-8 14 2 7-9 5 10 13-2-8 11" fill="#69b86b"/></g>
+<!-- candles and flames -->
+<g stroke-linecap="round"><path d="M184 111V57 M210 105V45 M236 111V57" stroke="#fff8d9" stroke-width="10"/><path d="M184 111V57 M210 105V45 M236 111V57" stroke="#ff83ae" stroke-width="3" stroke-dasharray="5 8"/></g>
+<g fill="#ffd166" stroke="#ff9b42" stroke-width="2"><path d="M184 51 Q168 35 184 17 Q200 35 184 51Z"/><path d="M210 39 Q194 23 210 5 Q226 23 210 39Z"/><path d="M236 51 Q220 35 236 17 Q252 35 236 51Z"/></g>
+<g fill="#fff" opacity=".9"><circle cx="80" cy="147" r="4"/><circle cx="340" cy="155" r="4"/><circle cx="104" cy="90" r="3"/><circle cx="318" cy="85" r="3"/></g>
 </svg></div>
-<div style="position:relative;z-index:3;color:white;text-shadow:0 3px 18px #ff2f87;text-align:center;padding:20px;width:100%;margin-top:150px">
-<h1 style="font-family:Arial,sans-serif;font-size:clamp(30px,8vw,48px);line-height:1.2;margin:0;font-weight:900;letter-spacing:.3px">happy birthday to you Bow</h1>
+<div style="position:absolute;z-index:3;left:0;right:0;bottom:8%;padding:0 12px;text-align:center;pointer-events:none">
+<div style="font-family:Georgia,'Times New Roman',serif;font-weight:700;font-style:italic;font-size:clamp(30px,8vw,48px);line-height:1.2;letter-spacing:.3px;background:linear-gradient(100deg,#fff5bd 5%,#fff 35%,#ffb6d2 65%,#fff2bd 95%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.45px #fff;text-shadow:0 3px 0 #a92b68,0 7px 22px #ff4b9a;filter:drop-shadow(0 0 10px #ff8ec3)">Happy Birthday</div>
+<div style="font-family:Georgia,'Times New Roman',serif;font-weight:700;font-style:italic;font-size:clamp(24px,6vw,36px);line-height:1.3;letter-spacing:1px;color:#fff;text-shadow:0 2px 0 #a92b68,0 5px 20px #ff4b9a">to You, Bow! <span style="color:#ffd166">♥</span></div>
 </div></div>
 <div class="wrap">
 <section id="start"><button id="gift" aria-label="গিফট খোলো">🎁</button><h1>প্রমি, তোমার জন্য একটা সারপ্রাইজ!</h1><p class="hint">গিফটটাতে ট্যাপ করো 💖</p></section>
