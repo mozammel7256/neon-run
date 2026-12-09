@@ -45,11 +45,25 @@ canvas{position:fixed;inset:0;pointer-events:none}
 <canvas id="fx"></canvas>
 <div id="fireworks-screen" style="display:none;position:fixed;inset:0;z-index:20;background:rgba(10,5,28,.94);align-items:center;justify-content:center;flex-direction:column;overflow:hidden;padding:24px">
 <canvas id="fireworks-canvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
-<div style="position:relative;z-index:2;color:white;text-shadow:0 2px 18px #ff4f91;text-align:center;padding:20px">
-<div style="font-size:clamp(30px,8vw,54px);margin-bottom:14px">🎆✨🎇</div>
-<h1 style="font-size:clamp(25px,6vw,38px);margin:0 0 12px">তোমার জন্য শেষ সারপ্রাইজ, প্রমি! ❤️</h1>
-<p style="font-size:clamp(17px,4vw,22px);line-height:1.7;margin:0 0 22px">তোমার জীবনটা এই আতশবাজির মতোই রঙিন আর আনন্দে ভরে উঠুক। অনেক ভালোবাসি! 💖</p>
-<button id="fireworks-again" type="button" style="border:0;border-radius:999px;padding:12px 22px;background:#ff6b9a;color:white;font:inherit;font-size:16px;box-shadow:0 5px 18px #ff6b9a66">আবার বাজি দেখো 🎆</button>
+<div style="position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-58%);width:min(88vw,390px);pointer-events:none;filter:drop-shadow(0 12px 28px #ff77aa66)">
+<svg viewBox="0 0 360 300" width="100%" role="img" aria-label="জন্মদিনের কেক">
+<defs>
+<linearGradient id="cakeSide" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ffb7cf"/><stop offset=".55" stop-color="#f078a6"/><stop offset="1" stop-color="#c94c83"/></linearGradient>
+<linearGradient id="cream" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fffdf8"/><stop offset="1" stop-color="#ffd9e7"/></linearGradient>
+<linearGradient id="plate" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff" /><stop offset="1" stop-color="#b8d9ff"/></linearGradient>
+</defs>
+<ellipse cx="180" cy="263" rx="151" ry="20" fill="#160b28" opacity=".35"/>
+<path d="M32 222 Q180 258 328 222 L310 250 Q180 281 50 250Z" fill="url(#plate)" stroke="#fff" stroke-width="4"/>
+<path d="M67 143 Q180 165 293 143 L283 224 Q180 250 77 224Z" fill="url(#cakeSide)" stroke="#ffe8f1" stroke-width="3"/>
+<ellipse cx="180" cy="143" rx="113" ry="29" fill="url(#cream)" stroke="#fff" stroke-width="3"/>
+<path d="M68 145 Q90 157 108 145 Q126 134 144 149 Q162 165 180 146 Q198 129 216 147 Q236 164 253 146 Q273 132 292 145" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+<path d="M88 182 Q104 192 120 182 M155 196 Q172 206 189 196 M225 181 Q242 192 258 181" fill="none" stroke="#ffd9e7" stroke-width="7" stroke-linecap="round"/>
+<path d="M125 119 L125 75 M180 116 L180 65 M235 119 L235 75" stroke="#fff4cc" stroke-width="9" stroke-linecap="round"/>
+<path d="M125 66 Q111 52 125 37 Q139 52 125 66 M180 56 Q166 42 180 27 Q194 42 180 56 M235 66 Q221 52 235 37 Q249 52 235 66" fill="#ffd166" stroke="#ff9d42" stroke-width="2"/>
+<g fill="#fff"><circle cx="100" cy="145" r="4"/><circle cx="145" cy="137" r="4"/><circle cx="202" cy="139" r="4"/><circle cx="260" cy="145" r="4"/></g>
+</svg></div>
+<div style="position:relative;z-index:3;color:white;text-shadow:0 3px 18px #ff2f87;text-align:center;padding:20px;width:100%;margin-top:150px">
+<h1 style="font-family:Arial,sans-serif;font-size:clamp(30px,8vw,48px);line-height:1.2;margin:0;font-weight:900;letter-spacing:.3px">happy birthday to you Bow</h1>
 </div></div>
 <div class="wrap">
 <section id="start"><button id="gift" aria-label="গিফট খোলো">🎁</button><h1>প্রমি, তোমার জন্য একটা সারপ্রাইজ!</h1><p class="hint">গিফটটাতে ট্যাপ করো 💖</p></section>
@@ -215,21 +229,35 @@ function fireworkBang(){
   audio.resume();
   const now=audio.currentTime;
   // Deep launch-like boom with a crisp sparkling crackle.
-  const length=Math.floor(audio.sampleRate*.48);
+  const length=Math.floor(audio.sampleRate*.85);
   const buffer=audio.createBuffer(1,length,audio.sampleRate);
   const data=buffer.getChannelData(0);
-  for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/length,2);
+  for(let i=0;i<length;i++){
+    const t=i/length;
+    const crackle=(Math.random()*2-1)*Math.pow(1-t,1.7);
+    data[i]=crackle*(t<.12?1.35:1);
+  }
   const noise=audio.createBufferSource();noise.buffer=buffer;
-  const low=audio.createBiquadFilter();low.type='lowpass';low.frequency.setValueAtTime(950,now);low.frequency.exponentialRampToValueAtTime(110,now+.42);
-  const boomGain=audio.createGain();boomGain.gain.setValueAtTime(.0001,now);boomGain.gain.linearRampToValueAtTime(.72,now+.012);boomGain.gain.exponentialRampToValueAtTime(.0001,now+.46);
-  noise.connect(low);low.connect(boomGain);boomGain.connect(audio.destination);noise.start(now);noise.stop(now+.48);
+  const low=audio.createBiquadFilter();low.type='lowpass';low.frequency.setValueAtTime(1800,now);low.frequency.exponentialRampToValueAtTime(95,now+.78);
+  const boomGain=audio.createGain();boomGain.gain.setValueAtTime(.0001,now);boomGain.gain.linearRampToValueAtTime(.95,now+.009);boomGain.gain.exponentialRampToValueAtTime(.0001,now+.82);
+  noise.connect(low);low.connect(boomGain);boomGain.connect(audio.destination);noise.start(now);noise.stop(now+.85);
   const pop=audio.createOscillator(),pg=audio.createGain();pop.type='sine';pop.frequency.setValueAtTime(125,now);pop.frequency.exponentialRampToValueAtTime(38,now+.22);
-  pg.gain.setValueAtTime(.0001,now);pg.gain.linearRampToValueAtTime(.48,now+.01);pg.gain.exponentialRampToValueAtTime(.0001,now+.25);
-  pop.connect(pg);pg.connect(audio.destination);pop.start(now);pop.stop(now+.27);
+  pg.gain.setValueAtTime(.0001,now);pg.gain.linearRampToValueAtTime(.62,now+.008);pg.gain.exponentialRampToValueAtTime(.0001,now+.32);
+  pop.connect(pg);pg.connect(audio.destination);pop.start(now);pop.stop(now+.34);
+  // Several tiny delayed crackles make the burst sound closer to real fireworks.
+  for(let i=0;i<7;i++){
+    const t=now+.09+i*.045;
+    const crack=audio.createOscillator(),cg=audio.createGain();
+    crack.type='triangle';crack.frequency.setValueAtTime(900+Math.random()*1900,t);
+    crack.frequency.exponentialRampToValueAtTime(180+Math.random()*160,t+.055);
+    cg.gain.setValueAtTime(.0001,t);cg.gain.linearRampToValueAtTime(.12+Math.random()*.08,t+.006);
+    cg.gain.exponentialRampToValueAtTime(.0001,t+.065);
+    crack.connect(cg);cg.connect(audio.destination);crack.start(t);crack.stop(t+.07);
+  }
 }
 function burst(x,y,color){
-  const stamp=performance.now();
-  if(stamp-fireSoundLast>155){fireworkBang();fireSoundLast=stamp}
+  fireworkBang();
+  fireSoundLast=performance.now();
   const count=75+Math.floor(Math.random()*55);
   for(let i=0;i<count;i++){
     const a=Math.PI*2*i/count+(Math.random()-.5)*.12;
@@ -240,7 +268,23 @@ function burst(x,y,color){
 function launchFirework(){
   const x=innerWidth*(.08+Math.random()*.84);
   const targetY=innerHeight*(.12+Math.random()*.58);
+  playRocketWhistle();
   fireRockets.push({x,y:innerHeight+8,tx:x+(Math.random()-.5)*100,ty:targetY,speed:7+Math.random()*3,color:fireColors[Math.floor(Math.random()*fireColors.length)]});
+}
+function playRocketWhistle(){
+  if(!audio)return;
+  const now=audio.currentTime;
+  const osc=audio.createOscillator(),gain=audio.createGain();
+  osc.type='sawtooth';
+  osc.frequency.setValueAtTime(260,now);
+  osc.frequency.exponentialRampToValueAtTime(1250,now+.32);
+  osc.frequency.exponentialRampToValueAtTime(720,now+.52);
+  gain.gain.setValueAtTime(.0001,now);
+  gain.gain.linearRampToValueAtTime(.075,now+.12);
+  gain.gain.exponentialRampToValueAtTime(.0001,now+.54);
+  const filter=audio.createBiquadFilter();filter.type='bandpass';filter.frequency.value=1050;filter.Q.value=1.1;
+  osc.connect(filter);filter.connect(gain);gain.connect(audio.destination);
+  osc.start(now);osc.stop(now+.56);
 }
 function drawFireworks(now){
   if(!fireActive)return;
@@ -279,7 +323,6 @@ function showFireworks(){
   cancelAnimationFrame(fireFrame);fireFrame=requestAnimationFrame(drawFireworks);
 }
 document.getElementById('final-surprise').addEventListener('click',showFireworks);
-document.getElementById('fireworks-again').addEventListener('click',showFireworks);
 addEventListener('resize',()=>{if(fireworksScreen.style.display==='flex')sizeFireCanvas()});
 
 document.getElementById('mute').onclick=()=>{musicOn=!musicOn;master.gain.value=musicOn?.55:0;document.getElementById('mute').textContent=musicOn?'🔊':'🔇'};
