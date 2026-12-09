@@ -134,7 +134,43 @@ function playGiftSurprise(){
 function startMusic(){if(!audio){audio=new(window.AudioContext||window.webkitAudioContext)();master=audio.createGain();master.gain.value=.55;master.connect(audio.destination)}audio.resume();const chords=[[261.63,329.63,392],[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66]];let k=0;function bar(){let t=audio.currentTime+.05,ch=chords[k++%4];for(let j=0;j<6;j++)tone(ch[j%3],t+j*.45,1.3,'triangle',.055)}bar();timer=setInterval(()=>{if(musicOn)bar()},3000)}
 
 const envelope=document.getElementById('envelope');
+function playEnvelopeOpenSound(){
+  if(!audio)return;
+  audio.resume();
+  const now=audio.currentTime;
+  // A clear paper-rustle / envelope-opening swish.
+  const length=Math.floor(audio.sampleRate*.72);
+  const buffer=audio.createBuffer(1,length,audio.sampleRate);
+  const data=buffer.getChannelData(0);
+  for(let i=0;i<length;i++){
+    const fade= Math.pow(1-i/length,1.5);
+    data[i]=(Math.random()*2-1)*fade;
+  }
+  const source=audio.createBufferSource();
+  source.buffer=buffer;
+  const filter=audio.createBiquadFilter();
+  filter.type='bandpass';filter.frequency.setValueAtTime(1450,now);
+  filter.frequency.exponentialRampToValueAtTime(650,now+.65);
+  filter.Q.value=.7;
+  const gain=audio.createGain();
+  gain.gain.setValueAtTime(.0001,now);
+  gain.gain.linearRampToValueAtTime(.9,now+.07);
+  gain.gain.exponentialRampToValueAtTime(.0001,now+.72);
+  source.connect(filter);filter.connect(gain);gain.connect(audio.destination);
+  source.start(now);source.stop(now+.73);
+  // A soft paper flick at the end.
+  const flick=audio.createOscillator(),fg=audio.createGain();
+  flick.type='triangle';
+  flick.frequency.setValueAtTime(420,now+.48);
+  flick.frequency.exponentialRampToValueAtTime(180,now+.68);
+  fg.gain.setValueAtTime(.0001,now+.48);
+  fg.gain.linearRampToValueAtTime(.22,now+.51);
+  fg.gain.exponentialRampToValueAtTime(.0001,now+.7);
+  flick.connect(fg);fg.connect(audio.destination);
+  flick.start(now+.48);flick.stop(now+.72);
+}
 function revealLetter(){
+  if(!envelope.classList.contains('open'))playEnvelopeOpenSound();
   envelope.classList.add('open');
   document.getElementById('open-letter').textContent='চিঠি খুলে গেছে ❤️';
   document.getElementById('letter-hint').textContent='এই কথাগুলো শুধু তোমার জন্য, প্রমি 💗';
