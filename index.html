@@ -38,6 +38,18 @@ canvas{position:fixed;inset:0;pointer-events:none}
 .envelope.open:after{transform:translateY(100%);transition:transform .6s .2s}
 .letter-paper strong{color:#d72b64}
 #letter-hint{font-size:13px;opacity:.75;margin:7px}
+#letter-view{display:none;position:fixed;inset:0;z-index:10;background:#3b1029d9;backdrop-filter:blur(8px);padding:18px;overflow-y:auto;align-items:center;justify-content:center}
+#letter-view.show{display:flex;animation:fadeLetter .45s ease}
+@keyframes fadeLetter{from{opacity:0}to{opacity:1}}
+.letter-view-card{position:relative;width:min(100%,430px);max-height:90vh;overflow-y:auto;background:linear-gradient(145deg,#fffaf5,#fff0f5);border:1px solid #ffd0df;border-radius:24px;padding:28px 23px 24px;box-shadow:0 18px 60px #18071977;text-align:left;color:#71304b;animation:paperRise .65s cubic-bezier(.2,.8,.2,1)}
+@keyframes paperRise{from{transform:translateY(35px) scale(.94)}to{transform:translateY(0) scale(1)}}
+#close-letter{position:absolute;right:13px;top:10px;border:0;border-radius:50%;width:36px;height:36px;background:#ffe0e9;color:#b72b5b;font-size:27px;line-height:1;cursor:pointer}
+.letter-heart{text-align:center;font-size:40px;animation:beat 1.2s infinite}
+.letter-kicker{text-align:center;color:#c34b76;font-size:13px;letter-spacing:1px;margin:3px 0}
+.letter-view-card h2{text-align:center;color:#c32f68;font-size:25px;margin:5px 0 18px}
+#letter-full-text{font-size:16px;line-height:2;text-align:left;white-space:pre-line}
+.letter-sign{text-align:right;line-height:1.8;margin-top:20px;color:#a43a66}
+.letter-sparkle{text-align:center;color:#e36a94;margin-top:17px;letter-spacing:5px}
 
 </style>
 </head>
@@ -63,6 +75,17 @@ canvas{position:fixed;inset:0;pointer-events:none}
 </div>
 <p id="letter-hint">খামের ওপর ট্যাপ করলেও চিঠি খুলবে ✨</p>
 </div>
+<div id="letter-view" aria-hidden="true">
+  <div class="letter-view-card">
+    <button id="close-letter" type="button" aria-label="চিঠি বন্ধ করুন">×</button>
+    <div class="letter-heart">💗</div>
+    <p class="letter-kicker">শুধু তোমার জন্য, প্রমি</p>
+    <h2>একটু মনের কথা…</h2>
+    <div id="letter-full-text"></div>
+    <div class="letter-sign">চিরদিন তোমার,<br><strong>হৃদয় ❤️</strong></div>
+    <div class="letter-sparkle">✦　♡　✦</div>
+  </div>
+</div>
 
 </section></div>
 <button id="mute" aria-label="মিউজিক">🔊</button>
@@ -83,7 +106,29 @@ function tone(freq,time,duration,type='sine',volume=.1){const osc=audio.createOs
 function startMusic(){if(!audio){audio=new(window.AudioContext||window.webkitAudioContext)();master=audio.createGain();master.gain.value=.55;master.connect(audio.destination)}audio.resume();const chords=[[261.63,329.63,392],[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66]];let k=0;function bar(){let t=audio.currentTime+.05,ch=chords[k++%4];for(let j=0;j<6;j++)tone(ch[j%3],t+j*.45,1.3,'triangle',.055)}bar();timer=setInterval(()=>{if(musicOn)bar()},3000)}
 
 const envelope=document.getElementById('envelope');
-function revealLetter(){envelope.classList.add('open');document.getElementById('open-letter').textContent='চিঠি খুলে গেছে ❤️';document.getElementById('letter-hint').textContent='এই কথাগুলো শুধু তোমার জন্য, প্রমি 💗';}
+let letterTuneTimer=null;
+function playLetterMelody(){
+  startMusic();
+  musicOn=true;master.gain.setTargetAtTime(.42,audio.currentTime,.35);
+  document.getElementById('mute').textContent='🔊';
+  const notes=[523.25,659.25,783.99,659.25,587.33,659.25,523.25,493.88,523.25,659.25,698.46,659.25];
+  function phrase(){if(!musicOn)return;const t=audio.currentTime+.12;notes.forEach((f,i)=>tone(f,t+i*.38,.62,'sine',.045));}
+  if(letterTuneTimer)clearInterval(letterTuneTimer);
+  phrase();letterTuneTimer=setInterval(phrase,notes.length*.38*1000+500);
+}
+function revealLetter(){
+  envelope.classList.add('open');
+  document.getElementById('open-letter').textContent='চিঠি খুলে গেছে ❤️';
+  document.getElementById('letter-hint').textContent='এই কথাগুলো শুধু তোমার জন্য, প্রমি 💗';
+  document.getElementById('letter-full-text').textContent=
+'প্রিয় প্রমি,\\n\\nজানো, তোমাকে নিয়ে লিখতে বসলে কোথা থেকে শুরু করব বুঝতে পারি না। তোমার একটু হাসি আমার মন ভালো করে দেয়। তোমার সঙ্গে কাটানো ছোট ছোট মুহূর্তগুলোও আমার কাছে অনেক মূল্যবান।\\n\\nহয়তো সবসময় মনের কথা সুন্দর করে বলতে পারি না, কিন্তু তোমাকে আমার জীবনে পেয়ে আমি অনেক খুশি। আমি চাই তোমার মুখের হাসিটা সবসময় এমনই থাকুক, তোমার স্বপ্নগুলো পূরণ হোক, আর তোমার প্রতিটি দিন সুন্দর হোক।\\n\\nপ্রমি, তুমি আমার প্রতিদিনের হাসির একটা সুন্দর কারণ। অনেক অনেক ভালোবাসি তোমাকে। ❤️';
+  const view=document.getElementById('letter-view');view.classList.add('show');view.setAttribute('aria-hidden','false');
+  playLetterMelody();
+}
+function closeLetter(){const view=document.getElementById('letter-view');view.classList.remove('show');view.setAttribute('aria-hidden','true');}
+document.getElementById('close-letter').addEventListener('click',closeLetter);
+document.getElementById('letter-view').addEventListener('click',e=>{if(e.target.id==='letter-view')closeLetter();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLetter();});
 document.getElementById('open-letter').addEventListener('click',revealLetter);
 envelope.addEventListener('click',revealLetter);
 envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();revealLetter()}});
