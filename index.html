@@ -35,6 +35,7 @@ canvas{position:fixed;inset:0;pointer-events:none}
 .envelope.open .seal{opacity:0}
 .letter-paper{position:absolute;z-index:1;left:8%;right:8%;bottom:8px;height:130px;background:#fffdfd;border-radius:8px;padding:12px 10px;color:#6a2944;font-size:13px;line-height:1.55;overflow:auto;transform:translateY(90px);transition:transform .8s .2s;text-align:left}
 .envelope.open .letter-paper{transform:translateY(-8px)}
+.envelope.open:after{transform:translateY(100%);transition:transform .6s .2s}
 .letter-paper strong{color:#d72b64}
 #letter-hint{font-size:13px;opacity:.75;margin:7px}
 
