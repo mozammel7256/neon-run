@@ -202,7 +202,7 @@ envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preve
 const fireworksScreen=document.getElementById('fireworks-screen');
 const fireCanvas=document.getElementById('fireworks-canvas');
 const fireCtx=fireCanvas.getContext('2d');
-let fireRockets=[],fireSparks=[],fireFrame=0,fireActive=false,fireStart=0,fireLastLaunch=0;
+let fireRockets=[],fireSparks=[],fireFrame=0,fireActive=false,fireStart=0,fireLastLaunch=0,fireSoundLast=0;
 const fireColors=['#ff4d8d','#ffd166','#7bdff2','#c9a0ff','#9cffac','#ffffff','#ff8b42'];
 function sizeFireCanvas(){
   const dpr=Math.min(devicePixelRatio||1,2);
@@ -210,7 +210,26 @@ function sizeFireCanvas(){
   fireCanvas.height=Math.floor(innerHeight*dpr);
   fireCtx.setTransform(dpr,0,0,dpr,0,0);
 }
+function fireworkBang(){
+  if(!audio)return;
+  audio.resume();
+  const now=audio.currentTime;
+  // Deep launch-like boom with a crisp sparkling crackle.
+  const length=Math.floor(audio.sampleRate*.48);
+  const buffer=audio.createBuffer(1,length,audio.sampleRate);
+  const data=buffer.getChannelData(0);
+  for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/length,2);
+  const noise=audio.createBufferSource();noise.buffer=buffer;
+  const low=audio.createBiquadFilter();low.type='lowpass';low.frequency.setValueAtTime(950,now);low.frequency.exponentialRampToValueAtTime(110,now+.42);
+  const boomGain=audio.createGain();boomGain.gain.setValueAtTime(.0001,now);boomGain.gain.linearRampToValueAtTime(.72,now+.012);boomGain.gain.exponentialRampToValueAtTime(.0001,now+.46);
+  noise.connect(low);low.connect(boomGain);boomGain.connect(audio.destination);noise.start(now);noise.stop(now+.48);
+  const pop=audio.createOscillator(),pg=audio.createGain();pop.type='sine';pop.frequency.setValueAtTime(125,now);pop.frequency.exponentialRampToValueAtTime(38,now+.22);
+  pg.gain.setValueAtTime(.0001,now);pg.gain.linearRampToValueAtTime(.48,now+.01);pg.gain.exponentialRampToValueAtTime(.0001,now+.25);
+  pop.connect(pg);pg.connect(audio.destination);pop.start(now);pop.stop(now+.27);
+}
 function burst(x,y,color){
+  const stamp=performance.now();
+  if(stamp-fireSoundLast>155){fireworkBang();fireSoundLast=stamp}
   const count=75+Math.floor(Math.random()*55);
   for(let i=0;i<count;i++){
     const a=Math.PI*2*i/count+(Math.random()-.5)*.12;
@@ -247,9 +266,16 @@ function drawFireworks(now){
   else{fireActive=false;fireCtx.clearRect(0,0,innerWidth,innerHeight)}
 }
 function showFireworks(){
+  // Stop every background music loop before the finale begins.
+  musicOn=false;
+  if(timer)clearInterval(timer);
+  if(master)master.gain.setTargetAtTime(0,audio.currentTime,.025);
+  const muteButton=document.getElementById('mute');
+  muteButton.textContent='🔇';
+  if(audio)audio.resume();
   fireworksScreen.style.display='flex';
   sizeFireCanvas();fireRockets=[];fireSparks=[];fireCtx.clearRect(0,0,innerWidth,innerHeight);
-  fireActive=true;fireStart=performance.now();fireLastLaunch=0;
+  fireActive=true;fireStart=performance.now();fireLastLaunch=0;fireSoundLast=0;
   cancelAnimationFrame(fireFrame);fireFrame=requestAnimationFrame(drawFireworks);
 }
 document.getElementById('final-surprise').addEventListener('click',showFireworks);
