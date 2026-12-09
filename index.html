@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>হামিদা, তোমার জন্য একটা সারপ্রাইজ 🎁</title>
+<style>
+:root{--bg1:#ffe3ec;--bg2:#ffd0e0;--text:#5a1633;--card:#ffffffdf;--accent:#e0245e}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif}
+body{min-height:100vh;display:grid;place-items:center;text-align:center;color:var(--text);background:linear-gradient(160deg,var(--bg1),var(--bg2));overflow-x:hidden}
+.wrap{width:min(100%,470px);padding:20px 16px;position:relative;z-index:1}
+#gift{font-size:108px;border:0;background:none;cursor:pointer;animation:bounce 1.4s infinite}
+@keyframes bounce{50%{transform:translateY(-15px) rotate(3deg)}}
+h1{font-size:26px;margin:8px 0}.hint{opacity:.8}
+#album{display:none}.page{display:none;background:var(--card);border-radius:22px;padding:14px 16px 20px;box-shadow:0 8px 30px #e0245e33;animation:pop .45s ease}
+.page.on{display:block}@keyframes pop{from{transform:scale(.93);opacity:0}to{transform:scale(1);opacity:1}}
+.page svg{width:100%;display:block;border-radius:14px;margin-bottom:12px}.page h2{color:var(--accent);font-size:24px;margin:6px 0}.page p{font-size:17px;line-height:1.8;margin:6px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:8px}.nav button{background:var(--accent);color:white;border:0;border-radius:999px;padding:10px 20px;font-size:16px;font-family:inherit}.nav button:disabled{opacity:.35}
+.dots span{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);opacity:.3;margin:0 3px}.dots span.on{opacity:1}
+.tw>*{animation:tw 1.6s infinite alternate}.glow{animation:glow 3s infinite alternate}.float{animation:float 3s infinite ease-in-out}.fall>*{animation:fall 5s linear infinite}
+@keyframes tw{to{opacity:1;transform:scale(1.3)}}@keyframes glow{to{opacity:1;transform:scale(1.08)}}@keyframes float{50%{transform:translateY(-10px)}}@keyframes fall{to{transform:translate(-40px,180px) rotate(360deg)}}
+.beat{animation:beat 1.2s infinite}@keyframes beat{15%{transform:scale(1.12)}30%,100%{transform:scale(1)}}
+canvas{position:fixed;inset:0;pointer-events:none}
+#mute{display:none;position:fixed;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:var(--accent);color:white;font-size:20px;z-index:3}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="wrap">
+<section id="start"><button id="gift" aria-label="গিফট খোলো">🎁</button><h1>হামিদা, তোমার জন্য একটা সারপ্রাইজ!</h1><p class="hint">গিফটটাতে ট্যাপ করো 💖</p></section>
+<section id="album">
+<article class="page"><svg viewBox="0 0 300 200" role="img" aria-label="চাঁদের আলোয় দুজন"><defs><linearGradient id="a" x2="0" y2="1"><stop stop-color="#1b1446"/><stop offset="1" stop-color="#7a3c8c"/></linearGradient></defs><rect width="300" height="200" fill="url(#a)"/><circle class="glow" cx="230" cy="48" r="26" fill="#fff4c9"/><g class="tw" fill="white"><circle cx="30" cy="30" r="2"/><circle cx="80" cy="55" r="1.5"/><circle cx="120" cy="20" r="2"/><circle cx="170" cy="45" r="1.5"/><circle cx="270" cy="100" r="1.5"/></g><path d="M0 170Q80 130 160 150T300 140V200H0" fill="#150f33"/><g fill="#0c0820"><circle cx="128" cy="116" r="9"/><path d="M116 156q0-36 12-36t12 36z"/><circle cx="168" cy="119" r="9"/><path d="M158 116q10-16 20 0l3 34q-13 6-26 0z"/></g><text x="150" y="100" text-anchor="middle" font-size="20" fill="#ff6b9a">♥</text></svg><h2>প্রথম কথা 🌙</h2><p>হামিদা, আজ তোমার জন্মদিন। আজকের রাতে চাঁদটাও যেন একটু বেশি আলো ছড়াচ্ছে, কারণ আমার পৃথিবীর সবচেয়ে সুন্দর মানুষটার আজ নতুন একটা বছর শুরু।</p></article>
+<article class="page"><svg viewBox="0 0 300 200" role="img" aria-label="চেরি ফুলের নিচে দুজন"><defs><linearGradient id="b" x2="0" y2="1"><stop stop-color="#ffd9e8"/><stop offset="1" stop-color="#fff3d9"/></linearGradient></defs><rect width="300" height="200" fill="url(#b)"/><rect y="165" width="300" height="35" fill="#b9e3b0"/><path d="M70 175Q78 120 72 80H88Q86 120 96 175Z" fill="#7a4a3a"/><g fill="#ff9bb8"><circle cx="50" cy="70" r="34"/><circle cx="100" cy="55" r="38"/><circle cx="140" cy="80" r="30"/><circle cx="85" cy="90" r="30"/></g><g class="fall" fill="#ffb3cc"><ellipse cx="190" cy="40" rx="5" ry="3"/><ellipse cx="220" cy="90" rx="5" ry="3"/><ellipse cx="170" cy="120" rx="5" ry="3"/><ellipse cx="250" cy="60" rx="5" ry="3"/></g><g fill="#3b2a4d"><circle cx="190" cy="125" r="9"/><path d="M178 172q0-38 12-38t12 38z"/><circle cx="228" cy="128" r="9"/><path d="M218 125q10-16 20 0l3 36q-13 6-26 0z"/></g></svg><h2>তোমার হাসি 🌸</h2><p>তোমার একটা হাসিতে আমার সারাদিনের ক্লান্তি উধাও হয়ে যায়। ঠিক যেমন বসন্তে ফুল ফোটে, তেমনি তুমি হাসলেই আমার মনের ভেতর রঙ ছড়িয়ে পড়ে।</p></article>
+<article class="page"><svg viewBox="0 0 300 200" role="img" aria-label="আকাশ প্রদীপ আর তারা"><defs><linearGradient id="c" x2="0" y2="1"><stop stop-color="#0d1b4a"/><stop offset="1" stop-color="#3a2a7a"/></linearGradient></defs><rect width="300" height="200" fill="url(#c)"/><g class="tw" fill="white"><circle cx="25" cy="25" r="2"/><circle cx="110" cy="15" r="1.5"/><circle cx="270" cy="30" r="2"/><circle cx="60" cy="70" r="1.5"/></g><g class="float" fill="#ffb703"><circle cx="70" cy="50" r="8"/><circle cx="160" cy="30" r="8"/><circle cx="235" cy="65" r="8"/><circle cx="110" cy="95" r="7"/></g><path d="M0 175Q100 150 300 170V200H0" fill="#0a0f2e"/><circle cx="150" cy="128" r="10" fill="#05081c"/><path d="M138 128q-8 20-4 46h32q4-26-4-46z" fill="#05081c"/><text x="150" y="112" text-anchor="middle" fill="#ff6b9a" font-size="20">♥</text></svg><h2>আমাদের গল্প ✨</h2><p>প্রতিটা দিন, প্রতিটা কথা আর প্রতিটা ছোট ছোট মুহূর্ত মিলিয়ে আমরা একটা সুন্দর গল্প লিখছি। এই গল্পের সবচেয়ে প্রিয় চরিত্র তুমি।</p></article>
+<article class="page"><svg viewBox="0 0 300 200" role="img" aria-label="বড় একটা হৃদয়"><defs><linearGradient id="d"><stop stop-color="#ffb3cc"/><stop offset="1" stop-color="#c9b6ff"/></linearGradient></defs><rect width="300" height="200" fill="url(#d)"/><path class="beat" d="M150 165C60 105 70 45 110 45c20 0 35 13 40 27 5-14 20-27 40-27 40 0 50 60-40 120" fill="#e0245e"/><g class="tw" fill="white"><text x="40" y="50" font-size="25">✦</text><text x="245" y="165" font-size="25">✦</text></g></svg><h2>আমার প্রতিজ্ঞা 💖</h2><p>সুখের দিনে তোমার হাত ধরে হাসব, কঠিন দিনে তোমার পাশে থেকে সাহস দেব। তুমি যেভাবেই থাকো, যেখানেই থাকো, আমার মনের সবচেয়ে কাছের জায়গাটা সবসময় তোমার।</p></article>
+<article class="page"><svg viewBox="0 0 300 230" role="img" aria-label="কেক আর বেলুন"><rect width="300" height="230" fill="#fff0f5"/><g class="float"><ellipse cx="40" cy="50" rx="20" ry="26" fill="#ff6b9a"/><ellipse cx="260" cy="50" rx="20" ry="26" fill="#7bdff2"/><ellipse cx="150" cy="20" rx="18" ry="24" fill="#ffd166"/></g><rect x="70" y="150" width="160" height="60" rx="10" fill="#ff9bb8"/><rect x="90" y="108" width="120" height="46" rx="10" fill="#ffc2d6"/><path d="M90 126q10 16 20 0t20 0t20 0t20 0t20 0t20 0" fill="white"/><rect x="145" y="84" width="10" height="24" fill="#7bdff2"/><ellipse cx="150" cy="78" rx="6" ry="10" fill="#ffb703"/></svg><h2>শুভ জন্মদিন, হামিদা! 🎂❤️</h2><p>তুমি আমার প্রথম ভাবনা, আমার শেষ প্রার্থনা, আমার সবচেয়ে সুন্দর অভ্যাস। আল্লাহ যেন তোমাকে সবসময় সুখে, সুস্থ আর হাসিখুশি রাখেন।</p><p><b>I love you, অনেক অনেক! 🥰</b></p></article>
+<div class="nav"><button id="prev">← আগে</button><div class="dots" id="dots"></div><button id="next">পরে →</button></div>
+</section></div>
+<button id="mute" aria-label="মিউজিক">🔊</button>
+<script>
+const canvas=document.getElementById('fx'),ctx=canvas.getContext('2d');let particles=[];
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight}resize();addEventListener('resize',resize);
+function boom(){const colors=['#e0245e','#ff9bb8','#ffd166','#7bdff2','#b388ff'];for(let n=0;n<120;n++)particles.push({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*14,vy:Math.random()*-14-2,s:Math.random()*7+3,c:colors[n%colors.length],life:180})}
+function animate(){ctx.clearRect(0,0,canvas.width,canvas.height);particles=particles.filter(p=>p.life-->0);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.22;ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,p.s,p.s)});requestAnimationFrame(animate)}animate();
+const pages=[...document.querySelectorAll('.page')],dots=document.getElementById('dots');let index=0;
+pages.forEach(()=>dots.append(document.createElement('span')));
+function show(n){index=n;pages.forEach((p,k)=>p.classList.toggle('on',k===n));[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===n));prev.disabled=n===0;next.disabled=n===pages.length-1;if(n===pages.length-1)boom()}
+const prev=document.getElementById('prev'),next=document.getElementById('next');
+prev.onclick=()=>{if(index>0)show(index-1)};next.onclick=()=>{if(index<pages.length-1)show(index+1)};
+document.getElementById('gift').onclick=()=>{document.getElementById('start').style.display='none';document.getElementById('album').style.display='block';document.getElementById('mute').style.display='block';boom();show(0);startMusic()};
+let startX=0;document.addEventListener('touchstart',e=>startX=e.touches[0].clientX);document.addEventListener('touchend',e=>{let delta=e.changedTouches[0].clientX-startX;if(Math.abs(delta)>60&&document.getElementById('album').style.display==='block'){if(delta<0&&index<pages.length-1)show(index+1);if(delta>0&&index>0)show(index-1)}});
+let audio,master,musicOn=true,timer;
+function tone(freq,time,duration,type='sine',volume=.1){const osc=audio.createOscillator(),gain=audio.createGain();osc.type=type;osc.frequency.value=freq;gain.gain.setValueAtTime(0,time);gain.gain.linearRampToValueAtTime(volume,time+.02);gain.gain.exponentialRampToValueAtTime(.0001,time+duration);osc.connect(gain);gain.connect(master);osc.start(time);osc.stop(time+duration+.05)}
+function startMusic(){if(!audio){audio=new(window.AudioContext||window.webkitAudioContext)();master=audio.createGain();master.gain.value=.55;master.connect(audio.destination)}audio.resume();const chords=[[261.63,329.63,392],[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66]];let k=0;function bar(){let t=audio.currentTime+.05,ch=chords[k++%4];for(let j=0;j<6;j++)tone(ch[j%3],t+j*.45,1.3,'triangle',.055)}bar();timer=setInterval(()=>{if(musicOn)bar()},3000)}
+document.getElementById('mute').onclick=()=>{musicOn=!musicOn;master.gain.value=musicOn?.55:0;document.getElementById('mute').textContent=musicOn?'🔊':'🔇'};
+</script></body></html>
