@@ -75,7 +75,24 @@ const pages=[...document.querySelectorAll('.page')],dots=document.getElementById
 pages.forEach(()=>dots.append(document.createElement('span')));
 function show(n){index=n;pages.forEach((p,k)=>p.classList.toggle('on',k===n));[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===n));prev.disabled=n===0;next.disabled=n===pages.length-1;if(n===pages.length-1)boom()}
 const prev=document.getElementById('prev'),next=document.getElementById('next');
-prev.onclick=()=>{if(index>0)show(index-1)};next.onclick=()=>{if(index<pages.length-1)show(index+1)};
+function playHeartbeat(){
+  if(!audio)return;
+  audio.resume();
+  const now=audio.currentTime;
+  // Two soft low thumps: lub-dub.
+  [[0,82,.19],[.24,68,.16]].forEach(([delay,freq,duration])=>{
+    const osc=audio.createOscillator(),gain=audio.createGain();
+    osc.type='sine';
+    osc.frequency.setValueAtTime(freq,now+delay);
+    osc.frequency.exponentialRampToValueAtTime(freq*.58,now+delay+duration);
+    gain.gain.setValueAtTime(.0001,now+delay);
+    gain.gain.linearRampToValueAtTime(.32,now+delay+.025);
+    gain.gain.exponentialRampToValueAtTime(.0001,now+delay+duration);
+    osc.connect(gain);gain.connect(audio.destination);
+    osc.start(now+delay);osc.stop(now+delay+duration+.02);
+  });
+}
+prev.onclick=()=>{if(index>0)show(index-1)};next.onclick=()=>{if(index<pages.length-1){show(index+1);playHeartbeat()}};
 document.getElementById('gift').onclick=()=>{document.getElementById('start').style.display='none';document.getElementById('album').style.display='block';document.getElementById('mute').style.display='block';boom();show(0);startMusic();playGiftSurprise()};
 let startX=0;document.addEventListener('touchstart',e=>startX=e.touches[0].clientX);document.addEventListener('touchend',e=>{let delta=e.changedTouches[0].clientX-startX;if(Math.abs(delta)>60&&document.getElementById('album').style.display==='block'){if(delta<0&&index<pages.length-1)show(index+1);if(delta>0&&index>0)show(index-1)}});
 let audio,master,musicOn=true,timer;
