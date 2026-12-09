@@ -62,6 +62,7 @@ canvas{position:fixed;inset:0;pointer-events:none}
 <div class="seal">💗</div>
 </div>
 <p id="letter-hint">খামের ওপর ট্যাপ করলেও চিঠি খুলবে ✨</p>
+<p id="final-surprise" style="opacity:0;transform:translateY(8px);transition:opacity .7s,transform .7s;font-weight:700;color:#ff6b9a;margin-top:14px;pointer-events:none">শেষ সারপ্রাইজ দেখো ✨</p>
 </div>
 
 </section></div>
@@ -172,8 +173,17 @@ function playEnvelopeOpenSound(){
 function revealLetter(){
   if(!envelope.classList.contains('open'))playEnvelopeOpenSound();
   envelope.classList.add('open');
-  document.getElementById('open-letter').textContent='চিঠি খুলে গেছে ❤️';
-  document.getElementById('letter-hint').textContent='এই কথাগুলো শুধু তোমার জন্য, প্রমি 💗';
+  const openButton=document.getElementById('open-letter');
+  if(!envelope.dataset.revealed){
+    envelope.dataset.revealed='yes';
+    openButton.textContent='চিঠি খুলে গেছে ❤️';
+    document.getElementById('letter-hint').textContent='এই কথাগুলো শুধু তোমার জন্য, প্রমি 💗';
+    setTimeout(()=>{
+      const finalMessage=document.getElementById('final-surprise');
+      finalMessage.style.opacity='1';
+      finalMessage.style.transform='translateY(0)';
+    },5000);
+  }
 }
 document.getElementById('open-letter').addEventListener('click',revealLetter);
 envelope.addEventListener('click',revealLetter);
