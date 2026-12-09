@@ -84,23 +84,35 @@ function playGiftSurprise(){
   if(!audio)return;
   audio.resume();
   const now=audio.currentTime;
-  const chime=audio.createOscillator(),gain=audio.createGain();
-  chime.type='triangle';
-  chime.frequency.setValueAtTime(520,now);
-  chime.frequency.exponentialRampToValueAtTime(1046,now+.22);
-  chime.frequency.exponentialRampToValueAtTime(784,now+.52);
-  gain.gain.setValueAtTime(.0001,now);
-  gain.gain.linearRampToValueAtTime(.2,now+.035);
-  gain.gain.exponentialRampToValueAtTime(.0001,now+.72);
-  chime.connect(gain);gain.connect(audio.destination);
-  chime.start(now);chime.stop(now+.75);
-  const sparkle=audio.createOscillator(),sg=audio.createGain();
-  sparkle.type='sine';sparkle.frequency.setValueAtTime(1568,now+.12);
-  sg.gain.setValueAtTime(.0001,now+.12);
-  sg.gain.linearRampToValueAtTime(.09,now+.16);
-  sg.gain.exponentialRampToValueAtTime(.0001,now+.62);
-  sparkle.connect(sg);sg.connect(audio.destination);
-  sparkle.start(now+.12);sparkle.stop(now+.65);
+  // A playful, celebratory "Ta-daaa!" reveal fanfare.
+  const notes=[
+    {f:523.25,t:0,d:.18,v:.13},
+    {f:659.25,t:.17,d:.18,v:.14},
+    {f:783.99,t:.34,d:.58,v:.17},
+    {f:1046.5,t:.38,d:.72,v:.10}
+  ];
+  notes.forEach(n=>{
+    const osc=audio.createOscillator(),g=audio.createGain();
+    osc.type='sawtooth';
+    osc.frequency.setValueAtTime(n.f*.985,now+n.t);
+    osc.frequency.exponentialRampToValueAtTime(n.f,now+n.t+.07);
+    g.gain.setValueAtTime(.0001,now+n.t);
+    g.gain.linearRampToValueAtTime(n.v,now+n.t+.025);
+    g.gain.setValueAtTime(n.v,now+n.t+n.d*.55);
+    g.gain.exponentialRampToValueAtTime(.0001,now+n.t+n.d);
+    osc.connect(g);g.connect(audio.destination);
+    osc.start(now+n.t);osc.stop(now+n.t+n.d+.03);
+  });
+  // A light sparkling flourish at the end.
+  [1318.5,1568,2093].forEach((f,i)=>{
+    const t=now+.48+i*.09,osc=audio.createOscillator(),g=audio.createGain();
+    osc.type='sine';osc.frequency.value=f;
+    g.gain.setValueAtTime(.0001,t);
+    g.gain.linearRampToValueAtTime(.055,t+.015);
+    g.gain.exponentialRampToValueAtTime(.0001,t+.32);
+    osc.connect(g);g.connect(audio.destination);
+    osc.start(t);osc.stop(t+.34);
+  });
 }
 function startMusic(){if(!audio){audio=new(window.AudioContext||window.webkitAudioContext)();master=audio.createGain();master.gain.value=.55;master.connect(audio.destination)}audio.resume();const chords=[[261.63,329.63,392],[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66]];let k=0;function bar(){let t=audio.currentTime+.05,ch=chords[k++%4];for(let j=0;j<6;j++)tone(ch[j%3],t+j*.45,1.3,'triangle',.055)}bar();timer=setInterval(()=>{if(musicOn)bar()},3000)}
 
